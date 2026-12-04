@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<meta name="description" content="Официальный сайт МБОУ «Майртупская СШ №2 им. А. А. Кадырова». Новости, события, информация о школе и контакты.">
+<title>Майртупская школа №2 — вместе к знаниям и будущему</title>
+<style>
+:root{
+  --navy:#10233f;--blue:#244f91;--blue2:#356bb4;--gold:#e8b957;
+  --ink:#1d2b3d;--muted:#66758a;--paper:#f5f7fb;--white:#fff;
+  --line:#e4eaf2;--shadow:0 18px 50px rgba(16,35,63,.10);--radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:inherit}button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.topline{background:var(--navy);color:#dbe6f5;font-size:.83rem}
+.topline-inner{display:flex;justify-content:space-between;gap:15px;padding:9px 0;flex-wrap:wrap}
+.topline a{text-decoration:none;color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,234,242,.85)}
+.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-width:0}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--blue),var(--navy));display:grid;place-items:center;color:#fff;font-size:1.45rem;box-shadow:0 8px 20px #244f9130;flex:none}
+.brand-text{font-weight:800;line-height:1.22;color:var(--navy);font-size:.98rem;max-width:330px}
+.brand-text small{display:block;color:var(--muted);font-size:.69rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+nav ul{display:flex;align-items:center;gap:23px;list-style:none}
+nav a{text-decoration:none;font-size:.9rem;font-weight:650;color:#35445a;transition:.2s}
+nav a:hover{color:var(--blue2)}
+.nav-cta{background:var(--navy);color:#fff!important;padding:11px 17px;border-radius:12px}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--navy);font-size:1.15rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#10233f 0%,#1d457b 58%,#2d68a9 100%);color:#fff;padding:92px 0 88px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.hero:before{width:520px;height:520px;right:-110px;top:-250px}
+.hero:after{width:380px;height:380px;right:110px;bottom:-290px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f5d58d;font-weight:750;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:19px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(2.4rem,5vw,4.55rem);line-height:1.07;letter-spacing:-.045em;max-width:720px;margin-bottom:22px}
+.hero h1 span{color:#f2cc7d}
+.hero p{color:#d7e3f2;font-size:1.08rem;max-width:610px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:750;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#172b46}
+.btn-glass{border-color:#ffffff60;color:#fff;background:#ffffff0d}
+.hero-visual{min-height:330px;display:grid;place-items:center;position:relative}
+.school-emblem{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff40;background:radial-gradient(circle at 35% 25%,#ffffff24,#ffffff08 55%,#ffffff03);display:grid;place-items:center;position:relative;box-shadow:inset 0 0 70px #ffffff12,0 30px 70px #07162b50}
+.school-emblem:before{content:"";position:absolute;inset:17px;border:1px dashed #f2cc7d99;border-radius:50%}
+.emblem-inner{text-align:center;padding:35px}
+.emblem-icon{font-size:5.2rem;line-height:1.2;filter:drop-shadow(0 10px 15px #07162b50)}
+.emblem-inner strong{display:block;font-size:1.05rem;letter-spacing:.08em;margin-top:12px}
+.emblem-inner small{display:block;color:#f2cc7d;letter-spacing:.15em;margin-top:6px}
+.stats{position:relative;margin-top:-32px;z-index:2}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:24px 12px}
+.stat{text-align:center;padding:4px 15px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:1.35rem;color:var(--blue);letter-spacing:-.03em}
+.stat span{font-size:.84rem;color:var(--muted)}
+section{padding:82px 0}
+.section-head{max-width:700px;margin-bottom:32px}
+.kicker{color:var(--blue2);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;margin-bottom:9px}
+.section-head h2{font-size:clamp(1.9rem,3.5vw,2.7rem);line-height:1.15;letter-spacing:-.035em;color:var(--navy);margin-bottom:13px}
+.section-head p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-art{min-height:365px;border-radius:var(--radius);background:linear-gradient(145deg,#dce8f6,#f7e9c9);position:relative;overflow:hidden;display:grid;place-items:center}
+.about-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#fff8;top:-90px;right:-70px}
+.about-art:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#244f9112;bottom:-100px;left:-50px}
+.about-art .building{font-size:8rem;z-index:1;filter:drop-shadow(0 15px 15px #10233f20)}
+.art-caption{position:absolute;z-index:2;bottom:22px;left:22px;background:#fff;padding:13px 17px;border-radius:13px;box-shadow:var(--shadow);font-weight:750;color:var(--navy)}
+.about-copy p{color:#59697e;margin-bottom:16px}
+.value-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}
+.value{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:11px;align-items:flex-start}
+.value b{display:block;color:var(--navy);font-size:.92rem}
+.value small{color:var(--muted);font-size:.8rem}
+.value-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf3fb;flex:none}
+.soft{background:#edf2f8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 25px #10233f08;transition:.2s}
+.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-icon{width:48px;height:48px;border-radius:14px;background:#edf3fb;display:grid;place-items:center;font-size:1.4rem;margin-bottom:17px}
+.info-card h3{color:var(--navy);font-size:1.08rem;margin-bottom:8px}
+.info-card p{color:var(--muted);font-size:.91rem}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{background:#fff;border:1px solid #dce5f0;color:#41536b;border-radius:30px;padding:8px 13px;font-size:.85rem;font-weight:650}
+.news-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #10233f08;display:flex;flex-direction:column}
+.news-image{height:190px;background:linear-gradient(135deg,#dbe7f5,#f4e8ce);display:grid;place-items:center;overflow:hidden;color:var(--blue);font-size:3rem}
+.news-image img{width:100%;height:100%;object-fit:cover}
+.news-content{padding:20px;display:flex;flex-direction:column;flex:1}
+.news-date{font-size:.78rem;color:var(--blue2);font-weight:750;margin-bottom:8px}
+.news-content h3{font-size:1.07rem;line-height:1.35;color:var(--navy);margin-bottom:9px}
+.news-content p{color:var(--muted);font-size:.9rem;white-space:pre-line}
+.empty-news{grid-column:1/-1;background:#fff;border:1px dashed #cbd6e4;border-radius:18px;padding:35px;text-align:center;color:var(--muted)}
+.news-actions{margin-top:16px}
+.text-btn{border:0;background:none;color:var(--blue2);font-weight:800;cursor:pointer;padding:7px 0}
+.events-panel{background:var(--navy);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.events-panel h2{font-size:2rem;line-height:1.15;margin-bottom:12px}
+.events-panel p{color:#c7d5e8}
+.events-list{display:grid;gap:12px}
+.event-row{display:flex;gap:15px;align-items:center;background:#ffffff0d;border:1px solid #ffffff20;border-radius:14px;padding:15px}
+.event-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f2cc7d;color:var(--navy);font-size:1.2rem;flex:none}
+.event-row b{display:block}
+.event-row small{color:#c7d5e8}
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.contact-line{display:flex;gap:13px;margin:17px 0}
+.contact-line:first-child{margin-top:0}
+.contact-icon{width:40px;height:40px;border-radius:12px;background:#edf3fb;display:grid;place-items:center;flex:none}
+.contact-line b{display:block;color:var(--navy);font-size:.9rem}
+.contact-line span,.contact-line a{color:var(--muted);font-size:.9rem;text-decoration:none;overflow-wrap:anywhere}
+.contact-line a:hover{color:var(--blue2)}
+.map-placeholder{min-height:290px;border-radius:18px;background:linear-gradient(135deg,#dce8f6,#f5e9cf);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
+.map-placeholder .map-icon{font-size:3rem;margin-bottom:10px}
+.map-placeholder p{color:#52657e;max-width:330px;margin:5px auto 15px}
+footer{background:#0b1b31;color:#c5d2e3;padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.footer-brand{color:#fff;font-weight:800}
+.footer-inner small{color:#9eafc5}
+.social-link{display:inline-flex;margin-top:8px;color:#f2cc7d;text-decoration:none;font-weight:700}
+.hidden{display:none!important}
+/* Admin */
+.admin-overlay{display:none;position:fixed;inset:0;z-index:100;background:#081629c9;overflow:auto;padding:25px 14px}
+.admin-overlay.open{display:block}
+.admin-box{max-width:850px;margin:20px auto;background:#fff;border-radius:20px;padding:27px;box-shadow:0 30px 90px #0005}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.admin-head h2{color:var(--navy)}
+.admin-box h3{color:var(--navy);margin:22px 0 12px}
+.admin-note{background:#fff7df;border:1px solid #f1d58e;color:#76551a;border-radius:12px;padding:13px 15px;font-size:.87rem;margin:14px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.86rem;font-weight:750;color:#35445a}
+.form-group input,.form-group textarea{border:1px solid #ccd6e3;border-radius:10px;padding:11px 12px;color:var(--ink);background:#fff;width:100%}
+.form-group textarea{resize:vertical}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer;background:var(--navy);color:#fff}
+.admin-btn.light{background:#eaf0f7;color:var(--navy)}
+.admin-btn.danger{background:#a83232}
+.admin-error{color:#b42318;font-size:.87rem;min-height:1.2em;margin-top:8px}
+.admin-post{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.admin-post small{display:block;color:var(--muted)}
+.admin-post-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-post-actions button{font-size:.78rem;padding:7px 9px}
+@media(max-width:900px){nav ul{gap:13px}nav a{font-size:.82rem}.hero-grid{gap:20px}.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .container{width:min(100% - 28px,560px)}.topline-inner{font-size:.75rem}
+ .header-inner{min-height:70px}.brand-text{font-size:.84rem;max-width:245px}.brand-mark{width:42px;height:42px}
+ .menu-toggle{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 18px;box-shadow:0 14px 20px #10233f12}
+ nav.open{display:block}nav ul{display:flex;align-items:stretch;flex-direction:column;gap:0}nav li{padding:9px 0;border-bottom:1px solid #f0f3f7}nav a{font-size:.95rem}.nav-cta{display:inline-block;margin-top:8px}
+ .hero{padding:65px 0 70px}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:250px}.school-emblem{width:245px}
+ .hero h1{font-size:2.55rem}.stats-grid{padding:18px 5px}.stat{padding:4px 7px}.stat strong{font-size:1.08rem}.stat span{font-size:.72rem}
+ section{padding:60px 0}.about-grid,.events-panel,.contacts-grid{grid-template-columns:1fr}.about-art{min-height:270px}.cards{grid-template-columns:1fr}.value-list{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr}.news-image{height:210px}
+ .events-panel{padding:25px}.events-panel h2{font-size:1.7rem}.news-toolbar{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}
+ .admin-box{padding:19px}.admin-post{align-items:flex-start;flex-direction:column;width:100%}
+}
+@media(max-width:390px){.value-list{grid-template-columns:1fr}.hero h1{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Индивидуальные страницы и карточки предметов */
+.subjects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.subject-card{display:flex;flex-direction:column;min-height:270px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 10px 28px #10233f08;transition:transform .2s,box-shadow .2s,border-color .2s}
+.subject-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #10233f16;border-color:#c9d6e5}
+.subject-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#edf3fa;font-size:1.55rem;margin-bottom:16px}
+.subject-category{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);font-weight:800}
+.subject-card h3{font-size:1.28rem;color:var(--navy);margin:7px 0}
+.subject-card p{color:var(--muted);font-size:.91rem;line-height:1.65;margin:0 0 18px}
+.subject-link{margin-top:auto;color:var(--navy);font-size:.87rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.subject-link b{font-size:1.25rem;color:var(--gold)}
+.clubs-block{margin-top:32px;padding:26px;border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center}
+.clubs-block h3{margin:4px 0 8px;color:var(--navy);font-size:1.35rem}.clubs-block p{margin:0;color:var(--muted);line-height:1.6}
+.subject-page{min-height:70vh;padding:62px 0 80px;background:linear-gradient(180deg,#f3f6fa,#fff)}
+.subject-wrap{max-width:900px;margin:auto;padding:0 22px}
+.subject-back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--navy);font-weight:750;margin-bottom:24px}
+.subject-panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px #10233f0d}
+.subject-panel .subject-icon{width:68px;height:68px;font-size:2rem}
+.subject-panel h1{font-size:clamp(2rem,5vw,3.3rem);color:var(--navy);margin:8px 0 14px}
+.subject-panel .lead{font-size:1.12rem;line-height:1.8;color:var(--muted)}
+.subject-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.subject-detail{padding:20px;border-radius:16px;background:#f5f7fa}
+.subject-detail h2{font-size:1.05rem;color:var(--navy);margin:0 0 10px}
+.subject-detail p{line-height:1.7;color:var(--muted);margin:0}
+.subject-footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:850px){.subjects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.subjects-grid{grid-template-columns:1fr}.clubs-block,.subject-detail-grid{grid-template-columns:1fr}.subject-card{min-height:0}}
+
+</style>
+</head>
+<body>
+<div class="topline"><div class="container topline-inner"><span>МБОУ «Майртупская СШ №2 им. А. А. Кадырова»</span><span>Пн–Пт: 8:00–18:00</span></div></div>
+<header>
+ <div class="container header-inner">
+  <a class="brand" href="#home" id="logo" aria-label="На главную">
+   <span class="brand-mark">✦</span><span class="brand-text">Майртупская школа №2<small>Имени А. А. Кадырова</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню">☰</button>
+  <nav id="mainNav"><ul>
+   <li><a href="#about">О школе</a></li><li><a href="#learning">Обучение</a></li><li><a href="#news">Новости</a></li><li><a href="#events">Мероприятия</a></li><li><a href="#contacts" class="nav-cta">Контакты</a></li>
+  </ul></nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+ <div><div class="eyebrow">Знания · Традиции · Будущее</div>
+  <h1>Школа, где начинается <span>будущее</span></h1>
+  <p>Добро пожаловать на сайт МБОУ «Майртупская средняя школа №2 имени А. А. Кадырова». Здесь знания, уважение и стремление к развитию объединяют учеников, педагогов и родителей.</p>
+  <div class="hero-actions"><a class="btn btn-gold" href="#about">Познакомиться со школой <span>→</span></a><a class="btn btn-glass" href="#news">Последние новости</a></div>
+ </div>
+ <div class="hero-visual"><div class="school-emblem"><div class="emblem-inner"><div class="emblem-icon">🏫</div><strong>ЗНАНИЯ ОТКРЫВАЮТ МИР</strong><small>МАЙРТУП · ШКОЛА №2</small></div></div></div>
+</div></section>
+<div class="container stats"><div class="stats-grid">
+ <div class="stat"><strong>1–11</strong><span>классы обучения</span></div><div class="stat"><strong>Единство</strong><span>учеников, семьи и школы</span></div><div class="stat"><strong>Каждый день</strong><span>новые возможности для роста</span></div>
+</div></div>
+<section id="about"><div class="container about-grid">
+ <div class="about-art"><div class="building">🏫</div><div class="art-caption">Территория знаний и возможностей</div></div>
+ <div class="about-copy"><div class="section-head"><div class="kicker">Наша школа</div><h2>Место, где раскрываются способности</h2></div>
+  <p>МБОУ «Майртупская школа № 2 имени А. А. Кадырова» — образовательное учреждение и важная часть жизни села Майртуп. Школа бережно хранит традиции, поддерживает стремление к знаниям и создаёт условия для развития каждого ученика.</p>
+  <p>Наша общая задача — помочь детям получить качественное образование, научиться мыслить самостоятельно, уважать окружающих и уверенно идти к своим целям.</p>
+  <div class="value-list">
+   <div class="value"><span class="value-icon">📚</span><span><b>Качественное обучение</b><small>Знания и любознательность</small></span></div>
+   <div class="value"><span class="value-icon">🤝</span><span><b>Уважение и поддержка</b><small>Доброжелательная среда</small></span></div>
+   <div class="value"><span class="value-icon">🌱</span><span><b>Развитие талантов</b><small>Кружки и инициативы</small></span></div>
+   <div class="value"><span class="value-icon">🏆</span><span><b>Стремление к успеху</b><small>Труд и достижения</small></span></div>
+  </div>
+ </div>
+</div></section>
+<section class="soft" id="learning"><div class="container">
+ <div class="section-head"><div class="kicker">Образовательная среда</div><h2>Каждый предмет — новое открытие</h2><p>Выберите предмет, чтобы открыть отдельную страницу с описанием, основными темами и формами учебной работы.</p></div>
+ <div class="subjects-grid">
+<a class="subject-card" href="subjects/biology.html">
+      <span class="subject-icon">🧬</span><span class="subject-category">Естественные науки</span>
+      <h3>Биология</h3><p>Изучаем живые организмы, их строение, развитие и взаимосвязи в природе.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/chemistry.html">
+      <span class="subject-icon">⚗️</span><span class="subject-category">Естественные науки</span>
+      <h3>Химия</h3><p>Знакомимся с веществами, их свойствами и превращениями, учимся понимать химические явления вокруг нас.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/physics.html">
+      <span class="subject-icon">⚡</span><span class="subject-category">Естественные науки</span>
+      <h3>Физика</h3><p>Разбираемся в законах природы и объясняем явления, которые встречаются в повседневной жизни и технике.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/history.html">
+      <span class="subject-icon">🏛️</span><span class="subject-category">Гуманитарные науки</span>
+      <h3>История</h3><p>Исследуем прошлое, знакомимся с историческими эпохами, событиями и людьми, повлиявшими на развитие общества.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/literature.html">
+      <span class="subject-icon">📚</span><span class="subject-category">Гуманитарные науки</span>
+      <h3>Литература</h3><p>Читаем художественные произведения, обсуждаем характеры героев, идеи авторов и культурное наследие.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/social.html">
+      <span class="subject-icon">🤝</span><span class="subject-category">Гуманитарные науки</span>
+      <h3>Обществознание</h3><p>Изучаем человека и общество, права и обязанности, культуру общения и основы гражданской ответственности.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/algebra.html">
+      <span class="subject-icon">➗</span><span class="subject-category">Точные науки</span>
+      <h3>Алгебра</h3><p>Развиваем математическое мышление, учимся работать с выражениями, уравнениями, функциями и закономерностями.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/geometry.html">
+      <span class="subject-icon">📐</span><span class="subject-category">Точные науки</span>
+      <h3>Геометрия</h3><p>Изучаем свойства фигур и пространственные отношения, развиваем логическое и пространственное мышление.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/informatics.html">
+      <span class="subject-icon">💻</span><span class="subject-category">Точные науки и технологии</span>
+      <h3>Информатика</h3><p>Знакомимся с информацией, алгоритмами и цифровыми инструментами, развиваем навыки безопасной работы с технологиями.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+<a class="subject-card" href="subjects/math.html">
+      <span class="subject-icon">🔢</span><span class="subject-category">Точные науки</span>
+      <h3>Математика</h3><p>Формируем прочную основу математических знаний: считаем, сравниваем, измеряем и ищем решения.</p><span class="subject-link">Открыть страницу предмета <b>→</b></span>
+    </a>
+ </div>
+ <div class="clubs-block"><div><div class="kicker">После уроков</div><h3>Кружки и секции</h3><p>Внеурочная деятельность помогает развивать интересы, командную работу и творческие способности.</p></div>
+ <div class="pills" aria-label="Кружки и секции"><span class="pill">♟ Шахматы</span><span class="pill">⚽ Футбол</span><span class="pill">🏐 Волейбол</span><span class="pill">🏀 Баскетбол</span><span class="pill">🏃 Лёгкая атлетика</span><span class="pill">БАС</span><span class="pill">Математический кружок</span><span class="pill">Литературный кружок</span></div></div>
+</div></section>
+<section id="news"><div class="container">
+ <div class="news-toolbar"><div class="section-head" style="margin:0"><div class="kicker">Жизнь школы</div><h2>Новости и публикации</h2><p>Следите за событиями, объявлениями и достижениями нашей школьной семьи.</p></div><a class="btn btn-gold" href="#events">Все события →</a></div>
+ <div class="news-grid" id="newsList" aria-live="polite"><div class="empty-news">Загружаем публикации…</div></div>
+ <div style="text-align:center;margin-top:22px"><button class="btn" id="newsMore" style="background:#e8eef6;color:var(--navy);display:none">Показать ещё</button></div>
+</div></section>
+<section class="soft" id="events"><div class="container"><div class="events-panel">
+ <div><div class="eyebrow">Будьте в курсе</div><h2>Школьная жизнь не стоит на месте</h2><p>Анонсы мероприятий, важные объявления и актуальные новости публикуются на официальных информационных площадках школы.</p><a class="btn btn-gold" href="https://max.ru/sferum_bot?startapp=eyJpbnZpdGVJZCI6ImJmY2FjNjhiLWVjZDItNDE4OS04ODVjLWVmZWQyNTU0ODk4YyJ9" target="_blank" rel="noopener noreferrer" style="margin-top:20px">Перейти в MAX ↗</a></div>
+ <div class="events-list"><div class="event-row"><span class="event-mark">📅</span><span><b>Школьные мероприятия</b><small>Анонсы и расписание публикуются в MAX</small></span></div><div class="event-row"><span class="event-mark">🎓</span><span><b>Учебные и творческие проекты</b><small>Следите за новостями и результатами</small></span></div><div class="event-row"><span class="event-mark">📣</span><span><b>Важные объявления</b><small>Оперативная информация для родителей и учеников</small></span></div></div>
+</div></div></section>
+<section id="contacts"><div class="container">
+ <div class="section-head"><div class="kicker">Мы на связи</div><h2>Контакты школы</h2><p>Будем рады ответить на ваши вопросы и предложения.</p></div>
+ <div class="contacts-grid"><div class="contact-card">
+  <div class="contact-line"><span class="contact-icon">📍</span><div><b>Адрес</b><span>ЧР, Курчалоевский район, с. Майртуп, ул. З. А. Кадырова, 17</span></div></div>
+  <div class="contact-line"><span class="contact-icon">☎️</span><div><b>Телефон администратора</b><a href="tel:+79891734308">+7 (989) 173-43-08</a></div></div>
+  <div class="contact-line"><span class="contact-icon">✉️</span><div><b>Электронная почта</b><a href="mailto:schoolMayrtup2@gmail.com">schoolMayrtup2@gmail.com</a></div></div>
+  <div class="contact-line"><span class="contact-icon">🕘</span><div><b>Режим работы</b><span>Понедельник — пятница, 8:00–18:00</span></div></div>
+  <a class="social-link" href="https://vk.ru/club222717490" target="_blank" rel="noopener noreferrer">Мы ВКонтакте ↗</a>
+ </div><div class="map-placeholder"><div class="map-icon">🗺️</div><b>Мы находимся в селе Майртуп</b><p>Откройте карту, чтобы посмотреть расположение школы и построить маршрут.</p><a class="btn" style="background:var(--navy);color:#fff" href="https://yandex.ru/maps/?ll=46.140232%2C43.201453&mode=poi&poi%5Bpoint%5D=46.139846%2C43.201539&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D125137225370&z=18.77" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты ↗</a></div></div>
+</div></section>
+<section class="soft" id="feedback"><div class="container"><div class="section-head"><div class="kicker">Обратная связь</div><h2>Напишите нам</h2><p>Заполните форму — почтовая программа откроет письмо, которое останется только отправить.</p></div>
+ <form id="schoolForm" class="contact-card" style="max-width:760px">
+  <div class="form-grid"><div class="form-group"><label for="name">Ваше имя *</label><input id="name" name="name" required autocomplete="name" placeholder="Как к вам обращаться?"></div><div class="form-group"><label for="contact">Телефон или электронная почта *</label><input id="contact" name="contact" required placeholder="Контакт для ответа"></div><div class="form-group full"><label for="message">Сообщение *</label><textarea id="message" name="message" rows="5" required placeholder="Напишите ваше сообщение…"></textarea></div></div>
+  <button class="btn btn-gold" type="submit">Подготовить письмо →</button><p id="successAlert" class="hidden" role="status" style="margin-top:12px;color:#247247">Почтовая программа открыта. Проверьте письмо и нажмите «Отправить».</p>
+ </form></div></section>
+</main>
+<footer><div class="container footer-inner"><div><div class="footer-brand">МБОУ «Майртупская СШ №2 им. А. А. Кадырова»</div><small>Знания сегодня — возможности завтра.</small></div><small>© <span id="year"></span> · Официальный сайт школы</small></div></footer>
+
+<div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="admin-box">
+  <div class="admin-head"><h2 id="adminTitle">Панель администратора</h2><button class="admin-btn light" id="adminClose" type="button">Закрыть ✕</button></div>
+  <div id="adminLogin"><p style="color:var(--muted);margin-bottom:14px">Войдите, чтобы управлять публикациями.</p><div class="form-group"><label for="adminPass">Пароль администратора</label><input type="password" id="adminPass" autocomplete="current-password"></div><button class="admin-btn" id="adminEnter" type="button">Войти</button><div class="admin-error" id="adminError"></div></div>
+  <div id="adminWork" class="hidden">
+   <div class="admin-note"><b>Важно:</b> публикации в этой версии хранятся в браузере администратора. Чтобы новости появились у всех посетителей, скачайте <code>posts.json</code> и разместите его рядом с <code>index.html</code> на хостинге. Для безопасного многопользовательского управления нужен сервер и авторизация на стороне сервера — пароль в HTML-файле нельзя считать надёжной защитой.</div>
+   <h3 id="formTitle">Новая публикация</h3>
+   <div class="form-grid">
+    <div class="form-group"><label for="pTitle">Заголовок *</label><input id="pTitle" maxlength="150" placeholder="Название новости"></div>
+    <div class="form-group"><label for="pDate">Дата *</label><input id="pDate" type="date"></div>
+    <div class="form-group full"><label for="pText">Текст публикации *</label><textarea id="pText" rows="5" placeholder="Текст новости. Для нового абзаца оставьте пустую строку."></textarea></div>
+    <div class="form-group"><label for="pImage">Ссылка на фотографию (необязательно)</label><input id="pImage" type="text" placeholder="https://... или выберите файл ниже"></div>
+    <div class="form-group"><label for="pImageFile">Или выбрать фото с устройства</label><input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+   </div>
+   <div class="admin-actions"><button class="admin-btn" id="pSave" type="button">Опубликовать</button><button class="admin-btn light hidden" id="pCancel" type="button">Отменить правку</button></div><div class="admin-error" id="pError"></div>
+   <h3>Опубликованные новости</h3><div id="adminPosts"></div>
+   <h3>Резервная копия и перенос новостей</h3><div class="admin-actions"><button class="admin-btn" id="exportBtn" type="button">Скачать posts.json</button><label class="admin-btn light" for="importFile">Загрузить posts.json</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"><button class="admin-btn light" id="resetBtn" type="button">Сбросить локальные изменения</button><button class="admin-btn light" id="logoutBtn" type="button">Выйти</button></div>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+const ADMIN_EMAIL='schoolMayrtup2@gmail.com';
+const STORAGE_KEY='mayrtup_school_posts_v2';
+const PASS_HASH='e23eb1a052153dd5e16b46215f4f08d851b3edefa55641c335ce860a2aa1d6f5';
+const DEFAULT_POSTS=[{id:'welcome',title:'Добро пожаловать на обновлённый сайт школы',date:'2026-09-01',text:'Здесь будут появляться новости школы, объявления и итоги мероприятий.\n\nСледите за обновлениями и пишите нам через форму обратной связи.',image:''}];
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+
+const nav=$('mainNav'),toggle=$('menuToggle');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+
+$('schoolForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),contact=$('contact').value.trim(),message=$('message').value.trim();
+ const body='Имя: '+name+'\nКонтакт для ответа: '+contact+'\n\n'+message;
+ $('successAlert').classList.remove('hidden');
+ location.href='mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent('Обращение с сайта школы')+'&body='+encodeURIComponent(body);
+});
+
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function cleanPost(p){
+ if(!p||typeof p!=='object')return null;
+ const title=String(p.title||'').trim(),text=String(p.text||'').trim();
+ if(!title||!text)return null;
+ let image=String(p.image||'').trim();
+ if(image&&!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(image)){
+  try{const u=new URL(image);if(!['http:','https:'].includes(u.protocol))image='';}catch(e){image='';}
+ }
+ return {id:String(p.id||('p'+Date.now()+Math.random().toString(16).slice(2,7))),title,date:/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:today(),text,image};
+}
+function cleanList(list){return(Array.isArray(list)?list:[]).map(cleanPost).filter(Boolean);}
+function fmtDate(iso){const d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
+function sort(){posts.sort((a,b)=>b.date.localeCompare(a.date));}
+let posts=[],shown=6,editingId=null;
+function readLocal(){try{const v=localStorage.getItem(STORAGE_KEY);return v?cleanList(JSON.parse(v)):null;}catch(e){return null;}}
+function writeLocal(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));return true;}catch(e){return false;}}
+function renderNews(){
+ sort();const box=$('newsList');box.textContent='';
+ if(!posts.length){const p=document.createElement('div');p.className='empty-news';p.textContent='Пока нет опубликованных новостей. Загляните сюда позже.';box.append(p);$('newsMore').style.display='none';return;}
+ posts.slice(0,shown).forEach(p=>{
+  const card=document.createElement('article');card.className='news-card';
+  const media=document.createElement('div');media.className='news-image';
+  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{media.textContent='🏫';};media.append(img);}else media.textContent='✦';
+  const content=document.createElement('div');content.className='news-content';
+  const date=document.createElement('div');date.className='news-date';date.textContent=fmtDate(p.date);
+  const title=document.createElement('h3');title.textContent=p.title;
+  const text=document.createElement('p');const excerpt=p.text.length>260?p.text.slice(0,257)+'…':p.text;text.textContent=excerpt;
+  content.append(date,title,text);card.append(media,content);box.append(card);
+ });
+ $('newsMore').style.display=posts.length>shown?'inline-flex':'none';
+}
+$('newsMore').addEventListener('click',()=>{shown+=6;renderNews();});
+async function loadPosts(){
+ const local=readLocal();
+ if(local!==null){posts=local;renderNews();return;}
+ posts=cleanList(DEFAULT_POSTS);renderNews();
+ if(/^https?:$/.test(location.protocol)){
+  try{const r=await fetch('posts.json',{cache:'no-cache'});if(!r.ok)throw Error('missing');const data=cleanList(await r.json());if(data.length){posts=data;renderNews();}}
+  catch(e){/* оставляем стартовую публикацию */}
+ }
+}
+const overlay=$('adminOverlay');
+function openAdmin(){overlay.classList.add('open');document.body.style.overflow='hidden';if(sessionStorage.getItem('mayrtup_admin')==='1')showWork();else{$('adminLogin').classList.remove('hidden');$('adminWork').classList.add('hidden');$('adminPass').value='';setTimeout(()=>$('adminPass').focus(),50);}}
+function closeAdmin(){overlay.classList.remove('open');document.body.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);}
+function showWork(){$('adminLogin').classList.add('hidden');$('adminWork').classList.remove('hidden');resetForm();renderAdminPosts();}
+$('adminClose').addEventListener('click',closeAdmin);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeAdmin();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeAdmin();});
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin();});
+if(location.hash==='#admin')openAdmin();
+let clicks=0,clickTimer;
+$('logo').addEventListener('click',()=>{clicks++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>clicks=0,1500);if(clicks>=5){clicks=0;openAdmin();}});
+async function sha256(str){if(!crypto?.subtle)throw Error('no crypto');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');}
+async function tryLogin(){
+ $('adminError').textContent='';
+ try{if(await sha256($('adminPass').value.trim())===PASS_HASH){sessionStorage.setItem('mayrtup_admin','1');showWork();}else $('adminError').textContent='Неверный пароль.';}
+ catch(e){$('adminError').textContent='Для входа откройте сайт через HTTPS или локально на компьютере.';}
+}
+$('adminEnter').addEventListener('click',tryLogin);$('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+$('logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('mayrtup_admin');closeAdmin();});
+function resetForm(){editingId=null;$('pTitle').value='';$('pText').value='';$('pImage').value='';$('pImageFile').value='';$('pDate').value=today();$('pError').textContent='';$('pCancel').classList.add('hidden');$('pSave').textContent='Опубликовать';$('formTitle').textContent='Новая публикация';}
+$('pCancel').addEventListener('click',resetForm);
+$('pImageFile').addEventListener('change',()=>{
+ const file=$('pImageFile').files[0];if(!file)return;
+ if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){ $('pError').textContent='Выберите изображение PNG, JPG, WEBP или GIF.';$('pImageFile').value='';return; }
+ if(file.size>2*1024*1024){$('pError').textContent='Размер фотографии не должен превышать 2 МБ.';$('pImageFile').value='';return;}
+ const reader=new FileReader();reader.onload=()=>{$('pImage').value=String(reader.result);$('pError').textContent='Фотография добавлена к публикации.';};reader.onerror=()=>$('pError').textContent='Не удалось прочитать изображение.';reader.readAsDataURL(file);
+});
+$('pSave').addEventListener('click',()=>{
+ $('pError').textContent='';
+ const p=cleanPost({id:editingId,title:$('pTitle').value,date:$('pDate').value,text:$('pText').value,image:$('pImage').value});
+ if(!p){$('pError').textContent='Заполните заголовок и текст публикации.';return;}
+ if($('pImage').value.trim()&&!p.image){$('pError').textContent='Укажите корректную ссылку на изображение, начинающуюся с http:// или https://';return;}
+ if(editingId)posts=posts.map(x=>x.id===editingId?p:x);else posts.push(p);
+ const ok=writeLocal();renderNews();renderAdminPosts();
+ if(ok)resetForm();else $('pError').textContent='Не удалось сохранить данные в браузере. Скачайте резервную копию posts.json.';
+});
+function renderAdminPosts(){
+ const box=$('adminPosts');box.textContent='';sort();
+ if(!posts.length){const p=document.createElement('p');p.textContent='Публикаций пока нет.';p.style.color='var(--muted)';box.append(p);return;}
+ posts.forEach(p=>{
+  const row=document.createElement('div');row.className='admin-post';
+  const info=document.createElement('div');info.textContent=p.title;const small=document.createElement('small');small.textContent=fmtDate(p.date);info.append(small);
+  const actions=document.createElement('div');actions.className='admin-post-actions';
+  const edit=document.createElement('button');edit.className='admin-btn light';edit.type='button';edit.textContent='Изменить';edit.addEventListener('click',()=>{editingId=p.id;$('pTitle').value=p.title;$('pDate').value=p.date;$('pText').value=p.text;$('pImage').value=p.image||'';$('pImageFile').value='';$('pCancel').classList.remove('hidden');$('pSave').textContent='Сохранить';$('formTitle').textContent='Редактирование публикации';$('pTitle').focus();});
+  const del=document.createElement('button');del.className='admin-btn danger';del.type='button';del.textContent='Удалить';del.addEventListener('click',()=>{if(confirm('Удалить публикацию «'+p.title+'»?')){posts=posts.filter(x=>x.id!==p.id);writeLocal();renderNews();renderAdminPosts();if(editingId===p.id)resetForm();}});
+  actions.append(edit,del);row.append(info,actions);box.append(row);
+ });
+}
+$('exportBtn').addEventListener('click',()=>{sort();const blob=new Blob([JSON.stringify(posts,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='posts.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('importFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const list=cleanList(JSON.parse(reader.result));if(!list.length)throw Error();posts=list;writeLocal();shown=6;renderNews();renderAdminPosts();resetForm();}catch(err){alert('Не удалось прочитать файл. Выберите корректный posts.json.');}};
+ reader.readAsText(file);e.target.value='';
+});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Удалить локальные изменения и снова загрузить новости с сайта?'))return;localStorage.removeItem(STORAGE_KEY);loadPosts().then(()=>{renderAdminPosts();resetForm();});});
+loadPosts();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#26364b;background:#fff;line-height:1.6}
+:root{--navy:#142b49;--gold:#c69a48;--muted:#68788c;--line:#e4eaf1}
+.subject-header{min-height:78px;padding:12px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--navy);font-weight:850}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+.brand-mark{display:grid;place-items:center;width:44px;height:44px;background:var(--navy);color:#fff;border-radius:14px;font-size:1.3rem}
+.header-home,.subject-back{color:var(--navy);text-decoration:none;font-weight:750}
+.subject-page{min-height:78vh;padding:60px 0 80px;background:linear-gradient(180deg,#f3f6fa,#fff)}
+.subject-wrap{max-width:900px;margin:auto;padding:0 22px}
+.subject-back{display:inline-block;margin-bottom:24px}
+.subject-panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px #10233f0d}
+.subject-icon{display:grid;place-items:center;width:68px;height:68px;border-radius:18px;background:#edf3fa;font-size:2rem;margin-bottom:16px}
+.subject-category{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:850}
+h1{font-size:clamp(2rem,5vw,3.3rem);color:var(--navy);line-height:1.12;margin:9px 0 14px}
+.lead{font-size:1.12rem;line-height:1.8;color:var(--muted)}
+.subject-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.subject-detail{padding:20px;border-radius:16px;background:#f5f7fa}.subject-detail h2{font-size:1.05rem;color:var(--navy);margin:0 0 10px}.subject-detail p{line-height:1.7;color:var(--muted);margin:0}
+.subject-footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.subject-footerbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px max(22px,calc((100% - 856px)/2));color:var(--muted);font-size:.85rem}
+.subject-footerbar a{color:var(--navy);font-weight:750;text-decoration:none}
+@media(max-width:620px){.subject-detail-grid{grid-template-columns:1fr}.subject-header{min-height:68px}.header-home{font-size:.85rem}}
